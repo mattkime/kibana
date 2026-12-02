@@ -7,14 +7,13 @@
 
 import { randomUUID } from 'crypto';
 import { expect } from '@kbn/scout/ui';
-import { tags } from '@kbn/scout';
 import { getDataSourceByIdApiPath } from '../fixtures/api_paths';
-import { test, CUSTOM_ROLES } from '../fixtures';
+import { test, CUSTOM_ROLES, DATA_FEDERATION_TAGS } from '../fixtures';
 
 const REMOVED_FIELD = 'order_id';
 const KEPT_FIELD = 'customer_id';
 
-test.describe('ES|QL Data Federation — mapping fields', { tag: tags.deploymentAgnostic }, () => {
+test.describe('ES|QL Data Federation — mapping fields', { tag: DATA_FEDERATION_TAGS }, () => {
   let dataSourceName: string | undefined;
 
   test.afterAll(async ({ kbnClient }) => {

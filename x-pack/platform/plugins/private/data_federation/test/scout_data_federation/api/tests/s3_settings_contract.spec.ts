@@ -6,7 +6,7 @@
  */
 
 import { errors } from '@elastic/elasticsearch';
-import { apiTest, tags } from '@kbn/scout';
+import { apiTest, getPlaywrightTagsFor } from '@kbn/scout';
 import { expect } from '@kbn/scout/api';
 import type { S3DataSourceWithSecrets } from '../../../../common/datasource_types';
 import { authFormatSettingsByDataSourceType } from '../../../../public/create_data_source_flyout/auth_format_settings';
@@ -37,7 +37,7 @@ const isRejectedByKibanaSchema = (setting: string): boolean => {
 
 apiTest.describe(
   'ES|QL Data Federation — S3 data source settings contract with Elasticsearch',
-  { tag: tags.stateful.classic },
+  { tag: getPlaywrightTagsFor('stateful', 'classic', 'local') },
   () => {
     apiTest('Kibana supports every S3 setting Elasticsearch knows', async ({ esClient }) => {
       // An unknown setting makes Elasticsearch list every setting it accepts. Validation fails,

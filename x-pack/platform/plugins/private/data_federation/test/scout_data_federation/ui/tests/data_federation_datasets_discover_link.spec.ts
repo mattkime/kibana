@@ -7,15 +7,14 @@
 
 import { randomUUID } from 'crypto';
 import { expect } from '@kbn/scout/ui';
-import { tags } from '@kbn/scout';
 import { getDataSetByIdApiPath, getDataSourceByIdApiPath } from '../fixtures/api_paths';
-import { test, CUSTOM_ROLES } from '../fixtures';
+import { test, CUSTOM_ROLES, DATA_FEDERATION_TAGS } from '../fixtures';
 
 const DISCOVER_BUTTON_NAME = 'Open in Discover';
 
 test.describe(
   'ES|QL Data Federation — dataset Discover link',
-  { tag: tags.deploymentAgnostic },
+  { tag: DATA_FEDERATION_TAGS },
   () => {
     const dataSourceName = `scout-data-source-${randomUUID().slice(0, 8)}`;
     const dataSetName = `scout-dataset-discover-${randomUUID().slice(0, 8)}`;

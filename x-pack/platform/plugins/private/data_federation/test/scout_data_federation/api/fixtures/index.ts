@@ -5,7 +5,16 @@
  * 2.0.
  */
 
+import { getPlaywrightTagsFor } from '@kbn/scout';
 import type { KibanaRole } from '@kbn/scout';
+
+/** Local targets only: the custom `data_federation` server config set doesn't run on Elastic Cloud. */
+export const DATA_FEDERATION_TAGS: string[] = [
+  ...getPlaywrightTagsFor('stateful', 'classic', 'local'),
+  ...getPlaywrightTagsFor('serverless', 'search', 'local'),
+  ...getPlaywrightTagsFor('serverless', 'observability_complete', 'local'),
+  ...getPlaywrightTagsFor('serverless', 'security_complete', 'local'),
+];
 
 const DATA_SOURCE_BY_ID_ROUTE_PATH = '/internal/data_federation/data_sources/{id}' as const;
 const DATA_SET_BY_ID_ROUTE_PATH = '/internal/data_federation/dataset/{id}' as const;

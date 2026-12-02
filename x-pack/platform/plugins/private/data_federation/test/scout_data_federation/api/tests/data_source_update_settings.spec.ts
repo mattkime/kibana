@@ -6,7 +6,7 @@
  */
 
 import { randomUUID } from 'crypto';
-import { apiTest, tags } from '@kbn/scout';
+import { apiTest, getPlaywrightTagsFor } from '@kbn/scout';
 import type { RoleSessionCredentials } from '@kbn/scout';
 import { expect } from '@kbn/scout/api';
 import { COMMON_HEADERS, CUSTOM_ROLES, getDataSourceByIdApiPath } from '../fixtures';
@@ -25,7 +25,7 @@ const ENDPOINT = `https://s3.${REGION}.amazonaws.com`;
 
 apiTest.describe(
   'ES|QL Data Federation — data source update API',
-  { tag: tags.stateful.classic },
+  { tag: getPlaywrightTagsFor('stateful', 'classic', 'local') },
   () => {
     const dataSourceName = `scout-data-source-${randomUUID().slice(0, 8)}`;
     let cookieHeader: RoleSessionCredentials['cookieHeader'];

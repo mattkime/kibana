@@ -7,14 +7,13 @@
 
 import { randomUUID } from 'crypto';
 import { expect } from '@kbn/scout/ui';
-import { tags } from '@kbn/scout';
 import { getDataSourceByIdApiPath } from '../fixtures/api_paths';
-import { test, CUSTOM_ROLES } from '../fixtures';
+import { test, CUSTOM_ROLES, DATA_FEDERATION_TAGS } from '../fixtures';
 
 const S3_ACCESS_KEY = 'AKIAIOSFODNN7EXAMPLE';
 const S3_SECRET_KEY = 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY';
 
-test.describe('ES|QL Data Federation — data sources CRUD', { tag: tags.deploymentAgnostic }, () => {
+test.describe('ES|QL Data Federation — data sources CRUD', { tag: DATA_FEDERATION_TAGS }, () => {
   let dataSourceName: string | undefined;
 
   test.afterAll(async ({ kbnClient }) => {

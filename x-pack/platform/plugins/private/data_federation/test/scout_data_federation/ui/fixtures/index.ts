@@ -5,7 +5,7 @@
  * 2.0.
  */
 
-import { test as base } from '@kbn/scout';
+import { getPlaywrightTagsFor, test as base } from '@kbn/scout';
 import type { KbnClient, ScoutPage, ScoutTestFixtures, ScoutWorkerFixtures } from '@kbn/scout';
 import { DataFederationPage } from './page_objects/data_federation_page';
 import {
@@ -57,3 +57,11 @@ export const test = base.extend<DataFederationFixtures, DataFederationWorkerFixt
 });
 
 export { CUSTOM_ROLES } from './custom_roles';
+
+/** Local targets only: the custom `data_federation` server config set doesn't run on Elastic Cloud. */
+export const DATA_FEDERATION_TAGS: string[] = [
+  ...getPlaywrightTagsFor('stateful', 'classic', 'local'),
+  ...getPlaywrightTagsFor('serverless', 'search', 'local'),
+  ...getPlaywrightTagsFor('serverless', 'observability_complete', 'local'),
+  ...getPlaywrightTagsFor('serverless', 'security_complete', 'local'),
+];

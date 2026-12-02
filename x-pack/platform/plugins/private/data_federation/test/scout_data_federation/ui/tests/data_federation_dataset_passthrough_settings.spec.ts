@@ -7,9 +7,8 @@
 
 import { randomUUID } from 'crypto';
 import { expect } from '@kbn/scout/ui';
-import { tags } from '@kbn/scout';
 import { getDataSetByIdApiPath, getDataSourceByIdApiPath } from '../fixtures/api_paths';
-import { test, CUSTOM_ROLES } from '../fixtures';
+import { test, CUSTOM_ROLES, DATA_FEDERATION_TAGS } from '../fixtures';
 
 interface GetDataSetResponse {
   datasets: Array<{
@@ -21,7 +20,7 @@ interface GetDataSetResponse {
 
 test.describe(
   'ES|QL Data Federation — dataset API-only settings passthrough',
-  { tag: tags.deploymentAgnostic },
+  { tag: DATA_FEDERATION_TAGS },
   () => {
     let dataSourceName: string | undefined;
     let dataSetName: string | undefined;

@@ -7,11 +7,10 @@
 
 import { randomUUID } from 'crypto';
 import { expect } from '@kbn/scout/ui';
-import { tags } from '@kbn/scout';
 import { getDataSetByIdApiPath, getDataSourceByIdApiPath } from '../fixtures/api_paths';
-import { test, CUSTOM_ROLES } from '../fixtures';
+import { test, CUSTOM_ROLES, DATA_FEDERATION_TAGS } from '../fixtures';
 
-test.describe('ES|QL Data Federation — datasets CRUD', { tag: tags.deploymentAgnostic }, () => {
+test.describe('ES|QL Data Federation — datasets CRUD', { tag: DATA_FEDERATION_TAGS }, () => {
   let dataSourceName: string | undefined;
   let dataSetName: string | undefined;
 

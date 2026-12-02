@@ -6,10 +6,9 @@
  */
 
 import { expect } from '@kbn/scout/ui';
-import { tags } from '@kbn/scout';
-import { test, CUSTOM_ROLES } from '../fixtures';
+import { test, CUSTOM_ROLES, DATA_FEDERATION_TAGS } from '../fixtures';
 
-test.describe('ES|QL Data Federation — Stack Management', { tag: tags.deploymentAgnostic }, () => {
+test.describe('ES|QL Data Federation — Stack Management', { tag: DATA_FEDERATION_TAGS }, () => {
   test('loads the management app and can open the connect data source flyout', async ({
     browserAuth,
     page,

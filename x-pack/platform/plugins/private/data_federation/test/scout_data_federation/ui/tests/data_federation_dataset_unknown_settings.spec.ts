@@ -7,9 +7,8 @@
 
 import { randomUUID } from 'crypto';
 import { expect } from '@kbn/scout/ui';
-import { tags } from '@kbn/scout';
 import { getDataSetByIdApiPath, getDataSourceByIdApiPath } from '../fixtures/api_paths';
-import { test, CUSTOM_ROLES } from '../fixtures';
+import { test, CUSTOM_ROLES, DATA_FEDERATION_TAGS } from '../fixtures';
 
 interface GetDataSetResponse {
   datasets: Array<{
@@ -20,7 +19,7 @@ interface GetDataSetResponse {
 
 test.describe(
   'ES|QL Data Federation — dataset settings not defined in the Kibana schema',
-  { tag: tags.deploymentAgnostic },
+  { tag: DATA_FEDERATION_TAGS },
   () => {
     const dataSourceName = `scout-data-source-${randomUUID().slice(0, 8)}`;
     const dataSetName = `scout-dataset-multiline-${randomUUID().slice(0, 8)}`;
